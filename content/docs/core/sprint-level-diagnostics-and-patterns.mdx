@@ -1,0 +1,149 @@
+---
+title: "Sprint-Level Diagnostics & Patterns"
+description: "How to interpret patterns across multiple tickets within a sprint to identify systemic constraints, risks, and improvement opportunities."
+section: "Core"
+order: 40
+---
+
+# Sprint-Level Diagnostics & Patterns
+
+## Purpose
+
+This document is about interpretation, not data collection. It explains how to read Execution & Reality Signals across multiple tickets in a sprint to identify systemic issues, not individual performance. Patterns matter more than single tickets—when the same signals appear repeatedly across different tickets, it indicates a system-level constraint rather than isolated incidents. The goal is system improvement, not evaluation. This document exists to guide retrospectives and improvement discussions with evidence rather than assumptions.
+
+<Definition term="Sprint-Level Diagnostics">
+The interpretation of patterns across multiple tickets within a sprint to identify systemic constraints, risks, and improvement opportunities. This diagnostic approach uses aggregated signals to reveal system-level issues that individual ticket analysis cannot expose.
+</Definition>
+
+## What This Is / What This Is Not
+
+<DoDont
+  doTitle="Do"
+  dontTitle="Don't"
+  doItems={[
+    "Look at clusters of similar signals across multiple tickets",
+    "Compare signals across tickets to find common patterns",
+    "Focus on trends over time, not single-sprint snapshots",
+    "Discuss system changes and process improvements, not individual actions",
+    "Use patterns to identify where the system is creating friction",
+    "Treat diagnostics as learning opportunities, not blame assignments"
+  ]}
+  dontItems={[
+    "Investigate single tickets in isolation without context",
+    "Use signals to assess individual performance or capability",
+    "Treat diagnostics as metrics or KPIs to optimize",
+    "Expect perfect data quality in early adoption phases",
+    "Focus on exceptions rather than patterns",
+    "Use patterns to justify predetermined solutions"
+  ]}
+/>
+
+## Core Diagnostic Questions
+
+Retrospectives should always ask these questions to surface systemic patterns:
+
+- **Where did most delays originate?** If multiple tickets share the same Primary Delay Reason, it indicates a systemic bottleneck. For example, if "Product decision pending" appears on several tickets, the issue is upstream decision-making, not individual ticket execution.
+
+- **Which signals appeared repeatedly?** When the same Execution Friction Signal appears across multiple tickets (e.g., "Feedback Arrived Late" on 4 out of 6 tickets), it reveals a process issue rather than isolated incidents.
+
+- **Did Planning & Intent predict Execution issues?** Compare Planning & Intent fields with Execution signals. If tickets with "Decision Owner Identified: No" consistently show "Ownership Unclear During Execution: Yes", the planning signal is predictive and actionable.
+
+- **Were certain Areas of Focus more fragile?** If tickets in one Area of Focus (e.g., Payments) show more friction signals than others, it may indicate domain-specific complexity or process gaps in that area.
+
+- **Did Market Applicability correlate with friction?** If Global or Multi-Market tickets show higher rollover rates or more delay signals, it suggests that market breadth creates complexity that planning didn't account for.
+
+## Common Patterns to Watch For
+
+<Callout type="note" title="Pattern: Repeated 'Product decision pending' delays">
+
+When multiple tickets share "Product decision pending" as the Primary Delay Reason, it usually indicates an upstream decision-making bottleneck. This pattern suggests that product decisions are not being made quickly enough to support design execution, or that decision ownership is unclear.
+
+**System change suggestions:**
+- Process: Establish decision timelines and escalation paths
+- Sequencing: Move product decision-making earlier in the planning cycle
+- Ownership: Clarify who owns which types of product decisions
+- Intake: Require product decisions before tickets enter execution
+
+</Callout>
+
+<Callout type="note" title="Pattern: High rollover on Global or Multi-Market tickets">
+
+When Global or Multi-Market tickets consistently roll over or show higher delay rates, it indicates that market breadth creates complexity that initial planning didn't account for. This pattern suggests estimation or planning processes don't adequately account for cross-market complexity.
+
+**System change suggestions:**
+- Process: Adjust estimation models to account for market breadth
+- Sequencing: Allow more time for multi-market tickets in sprint planning
+- Ownership: Ensure market-specific expertise is available early
+- Intake: Flag multi-market tickets for additional planning review
+
+</Callout>
+
+<Callout type="note" title="Pattern: Frequent scope changes on tickets with unclear Success Criteria">
+
+When tickets with "Success Criteria Defined: No" consistently show "Scope Changed During Execution: Yes", it indicates that missing success criteria leads to scope drift. Without clear completion signals, teams and stakeholders have different interpretations of what "done" means.
+
+**System change suggestions:**
+- Process: Require success criteria before execution begins
+- Sequencing: Move success criteria definition to planning phase
+- Ownership: Assign responsibility for success criteria definition
+- Intake: Block execution start until success criteria are defined
+
+</Callout>
+
+<Callout type="note" title="Pattern: Consistent weight underestimation on certain work types">
+
+When specific Ticket Types (e.g., Exploration, Redesign) consistently show Estimated Weight lower than Actual Perceived Weight, it indicates systematic underestimation. This pattern suggests that certain types of work have inherent complexity that estimation processes don't capture.
+
+**System change suggestions:**
+- Process: Adjust estimation guidelines for specific ticket types
+- Sequencing: Allow buffer time for historically underestimated work types
+- Ownership: Involve experienced team members in estimation for complex types
+- Intake: Apply different estimation models based on ticket type
+
+</Callout>
+
+<Callout type="note" title="Pattern: Regulatory-sensitive tickets stalling in validation">
+
+When tickets with "Regulatory Sensitive: Yes" consistently show delays related to "Legal / Compliance clarification" or "Feedback Arrived Late", it indicates that regulatory review processes are creating bottlenecks. This pattern suggests that legal and compliance review is not integrated early enough in the process.
+
+**System change suggestions:**
+- Process: Integrate legal/compliance review earlier in the design cycle
+- Sequencing: Schedule compliance review before final validation
+- Ownership: Establish clear ownership for regulatory review timelines
+- Intake: Flag regulatory-sensitive tickets for early compliance consultation
+
+</Callout>
+
+## How This Connects the Three Layers
+
+Insight comes from comparing property layers, not reading one in isolation:
+
+- **Identity Layer (Ticket Core Properties)** shows where work is concentrated—which Areas of Focus, Market Applicability scopes, and Ticket Types dominate the sprint. This establishes the baseline: what work are we doing?
+
+- **Planning & Intent Properties** show where risk entered the system—which tickets started with unclear framing, missing stakeholders, or unknown dependencies. This establishes expectations: what did we know when we began?
+
+- **Execution & Reality Signals** show how that risk materialized—which planning gaps led to delays, which friction signals appeared, and where estimation diverged from reality. This establishes outcomes: what actually happened?
+
+When a sprint shows many tickets with clear Planning & Intent (all fields marked "Yes") but still experiences widespread delays, the issue is likely in execution processes rather than planning. When tickets with unclear Planning & Intent complete smoothly, it suggests either the work was simpler than expected or the team adapted well. When certain Areas of Focus consistently show friction regardless of planning quality, it indicates domain-specific complexity that needs different approaches.
+
+## How to Use This in Retrospectives
+
+Use a lightweight retrospective flow that starts from patterns, not stories:
+
+1. **Start from patterns, not stories**: Begin by reviewing aggregated signals across all tickets. Look for clusters of similar delay reasons, repeated friction signals, or consistent weight mismatches. Let the data surface the patterns rather than starting with individual ticket stories.
+
+2. **Limit discussion to 1–2 dominant patterns**: Focus on the most significant patterns that appear across multiple tickets. Avoid trying to address every signal or every ticket. Depth on one or two patterns is more valuable than breadth across many.
+
+3. **End with one improvement hypothesis for the next sprint**: Conclude with a single, testable hypothesis about a system change. For example: "We hypothesize that requiring success criteria before execution will reduce scope changes. Next sprint, we'll test this by blocking execution start until success criteria are defined."
+
+4. **Avoid 'why didn't X do Y' questions**: Keep discussion focused on system-level changes, not individual actions. Questions like "Why didn't the product team make decisions faster?" lead to blame. Questions like "What process change would enable faster product decisions?" lead to improvement.
+
+Keep retrospectives evidence-based, pattern-focused, and system-oriented. The goal is learning and improvement, not evaluation or performance assessment.
+
+<Divider />
+
+## Next
+
+- [Execution & Reality Signals](/docs/core/execution-and-reality-signals) - Per-ticket signals that capture what actually happened
+- [Planning & Intent Properties](/docs/core/planning-and-intent-properties) - What was known before execution started
+- [Ticket Core Properties](/docs/core/ticket-core-properties) - The identity and context layer for design tickets

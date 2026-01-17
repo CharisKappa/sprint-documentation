@@ -1,0 +1,145 @@
+---
+title: "Getting Started"
+description: "Welcome to the documentation site. Learn how to add and structure documentation."
+section: "Introduction"
+order: 1
+---
+
+# Getting Started
+
+Welcome to our internal documentation site. This is the single source of truth for all our design and development documentation.
+
+## What This Site Is
+
+This documentation site provides:
+
+- **Centralized knowledge**: All documentation in one place
+- **Easy navigation**: Organized by sections and topics
+- **Beautiful reading experience**: Clean, Notion-like typography optimized for reading
+- **Accessibility**: Built with keyboard navigation and screen readers in mind
+
+## How to Add Documentation
+
+### Creating a New Document
+
+1. Create a new `.mdx` file in the `/content/docs/` directory
+2. Add frontmatter at the top of the file with required metadata
+3. Write your content using Markdown and MDX components
+
+### Frontmatter Structure
+
+Every MDX file must include the following frontmatter:
+
+```yaml
+---
+title: "Your Document Title"
+description: "A brief description of what this document covers"
+section: "Section Name"
+order: 10
+---
+```
+
+**Fields:**
+- `title`: The document title (required)
+- `description`: A short description shown in navigation and previews (required)
+- `section`: The section this document belongs to (required)
+- `order`: Numeric order within the section (required, lower numbers appear first)
+
+### Folder Structure
+
+You can organize documents in folders:
+
+```
+content/docs/
+  getting-started.mdx
+  core/
+    ticket-core-properties.mdx
+  clarifications/
+    market-applicability-vs-dependency.mdx
+```
+
+The folder structure will be reflected in the navigation sidebar.
+
+## Writing Style Guidelines
+
+### Headings
+
+Use clear, descriptive headings that summarize the content below:
+
+- **Never add an H1 in the MDX body.** The page title comes from frontmatter and is rendered automatically by the layout.
+- **H2**: Major sections (start here)
+- **H3**: Subsections
+
+### Lists
+
+Use lists to break down complex information:
+
+- Bullet points for unordered items
+- Numbered lists for sequential steps
+- Nested lists when needed
+
+### Code Blocks
+
+Use code fences for code examples:
+
+````markdown
+```typescript
+const example = "code";
+```
+````
+
+### Tables
+
+Use tables for structured data:
+
+| Column 1 | Column 2 | Column 3 |
+|----------|----------|----------|
+| Data 1   | Data 2   | Data 3   |
+
+## Available MDX Components
+
+### Callout
+
+Use callouts to highlight important information:
+
+<Callout type="info" title="Tip">
+This is an informational callout with a title.
+</Callout>
+
+<Callout type="warning">
+This is a warning callout without a title.
+</Callout>
+
+<Callout type="success" title="Success">
+This indicates a successful action or positive outcome.
+</Callout>
+
+<Callout type="note">
+This is a general note callout.
+</Callout>
+
+### Definition
+
+Use definition blocks for controlled vocabulary:
+
+<Definition term="Design Ticket">
+A design ticket represents a single piece of design work, tracked through our sprint process. Each ticket has core properties that identify its context, scope, and dependencies.
+</Definition>
+
+### Divider
+
+Use dividers to separate major sections:
+
+<Divider />
+
+## Best Practices
+
+1. **Keep it focused**: Each document should cover a single topic or concept
+2. **Use examples**: Include real-world examples when possible
+3. **Cross-reference**: Link to related documents when helpful
+4. **Keep it updated**: Update documentation when processes change
+5. **Be clear**: Write for someone who is new to the topic
+
+## Questions?
+
+If you have questions about writing or structuring documentation, reach out to the team.

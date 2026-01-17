@@ -1,0 +1,239 @@
+---
+title: "Colors"
+description: "Defines the color primitives and semantic usage used across interfaces and documentation."
+section: "Introduction"
+order: 2
+---
+
+# Colors
+
+Defines the color primitives and semantic usage used across interfaces and documentation.
+
+## Text Colors
+
+<ColorTable
+  rows={[
+    {
+      field: "Primary Text",
+      color: "#111827",
+      type: "Gray 900",
+      description: "Headings, important text, high-contrast content",
+      purpose: "Ensures WCAG AAA compliance for maximum readability."
+    },
+    {
+      field: "Body Text",
+      color: "#374151",
+      type: "Gray 700",
+      description: "Primary paragraph text",
+      purpose: "Provides excellent readability while maintaining visual hierarchy."
+    },
+    {
+      field: "Secondary Text",
+      color: "#4B5563",
+      type: "Gray 600",
+      description: "Supporting text, captions, metadata",
+      purpose: "Used for less prominent information."
+    },
+    {
+      field: "Muted Text",
+      color: "#6B7280",
+      type: "Gray 500",
+      description: "Very subtle text, disabled states, placeholders",
+      purpose: "Provides subtle visual hierarchy without distraction."
+    }
+  ]}
+/>
+
+## Background Colors
+
+<ColorTable
+  rows={[
+    {
+      field: "Page Background",
+      color: "#FFFFFF",
+      type: "White",
+      description: "Primary page background",
+      purpose: "Pure white for maximum contrast and clarity."
+    },
+    {
+      field: "Component Background",
+      color: "#F9FAFB",
+      type: "Gray 50",
+      description: "Background for Callout, Definition, and code blocks",
+      purpose: "Subtle tint provides visual separation without distraction."
+    },
+    {
+      field: "Table Header",
+      color: "#F9FAFB",
+      type: "Gray 50",
+      description: "Table header background",
+      purpose: "Creates clear distinction between header and data rows."
+    },
+    {
+      field: "Hover State",
+      color: "#F9FAFB",
+      type: "Gray 50",
+      description: "Interactive element hover states",
+      purpose: "Provides subtle feedback without distraction."
+    }
+  ]}
+/>
+
+## Border Colors
+
+<ColorTable
+  rows={[
+    {
+      field: "Subtle Border",
+      color: "#F3F4F6",
+      type: "Gray 100",
+      description: "Very light borders for section separators",
+      purpose: "Provides subtle divisions without visual weight."
+    },
+    {
+      field: "Standard Border",
+      color: "#E5E7EB",
+      type: "Gray 200",
+      description: "Component borders, table borders, code block borders",
+      purpose: "Provides clear definition while maintaining subtlety."
+    },
+    {
+      field: "Strong Border",
+      color: "#D1D5DB",
+      type: "Gray 300",
+      description: "Emphasized borders for blockquotes and important separations",
+      purpose: "Creates visual emphasis for important content divisions."
+    }
+  ]}
+/>
+
+## Interactive Colors
+
+<ColorTable
+  rows={[
+    {
+      field: "Link",
+      color: "#2563EB",
+      type: "Blue 600",
+      description: "Primary link color",
+      purpose: "Meets WCAG AA contrast requirements for accessibility."
+    },
+    {
+      field: "Link Hover",
+      color: "#1D4ED8",
+      type: "Blue 700",
+      description: "Link hover state",
+      purpose: "Darker shade provides clear interactive feedback."
+    },
+    {
+      field: "Link Border",
+      color: "#BFDBFE",
+      type: "Blue 200",
+      description: "Underline border for links",
+      purpose: "Subtle but visible, distinguishes from regular text."
+    },
+    {
+      field: "Active State",
+      color: "#EFF6FF",
+      type: "Blue 50",
+      description: "Active navigation item background",
+      purpose: "Light blue tint indicates current page or active state."
+    }
+  ]}
+/>
+
+## Semantic Usage
+
+Color mapping for components.
+
+### Callout Types
+
+<ColorTable
+  rows={[
+    {
+      field: "Info",
+      color: "#EFF6FF",
+      type: "Blue",
+      description: "Blue 50 background, Blue 200 border, Blue 900 title, Blue 800 text",
+      purpose: "Used for informational content, tips, and helpful context."
+    },
+    {
+      field: "Warning",
+      color: "#FFFBEB",
+      type: "Amber",
+      description: "Amber 50 background, Amber 200 border, Amber 900 title, Amber 800 text",
+      purpose: "Used for cautions, potential issues, and important warnings."
+    },
+    {
+      field: "Success",
+      color: "#F0FDF4",
+      type: "Green",
+      description: "Green 50 background, Green 200 border, Green 900 title, Green 800 text",
+      purpose: "Used for positive outcomes, confirmations, and successful completion."
+    },
+    {
+      field: "Note",
+      color: "#F9FAFB",
+      type: "Gray",
+      description: "Gray 50 background, Gray 200 border, Gray 900 title, Gray 800 text",
+      purpose: "Used for general information, reminders, and contextual details."
+    }
+  ]}
+/>
+
+### DoDont Component
+
+<ColorTable
+  rows={[
+    {
+      field: "Do",
+      color: "#10B981",
+      type: "Green",
+      description: "Green 500 left border, Green 900 heading, Green 600 bullet",
+      purpose: "Indicates correct approaches, best practices, and recommended behaviors."
+    },
+    {
+      field: "Don't",
+      color: "#EF4444",
+      type: "Red",
+      description: "Red 500 left border, Red 900 heading, Red 600 bullet",
+      purpose: "Indicates incorrect approaches, anti-patterns, and discouraged behaviors."
+    }
+  ]}
+/>
+
+### Step Indicator
+
+<ColorTable
+  rows={[
+    {
+      field: "Step Number",
+      color: "#EFF6FF",
+      type: "Blue",
+      description: "Blue 50 background, Blue 200 border, Blue 700 text",
+      purpose: "Visual indicator for sequential steps in processes or workflows."
+    }
+  ]}
+/>
+
+## Accessibility
+
+- **Gray 900 on White:** 15.8:1 (AAA)
+- **Gray 700 on White:** 10.2:1 (AAA)
+- **Gray 600 on White:** 7.0:1 (AA)
+- **Blue 600 on White:** 4.5:1 (AA)
+- **Blue 700 on White:** 7.0:1 (AA)
+
+## Color Usage Guidelines
+
+- Do not invent colors
+- Use semantic colors for state
+- Prefer tokens over custom hex
+- Ensure contrast
+- Avoid using color alone for meaning
+
+## Related
+
+- [Typography](/docs/introduction/typography) - Typographic primitives and rules
+- [Components & Styles](/docs/introduction/components) - Component reference and usage
+- [Design System Overview](/docs/introduction/design-system) - Design System overview

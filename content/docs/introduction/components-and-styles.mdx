@@ -1,0 +1,351 @@
+---
+title: "Components & Styles"
+description: "Visual and usage reference for all documentation components and typography primitives. For documentation authors and maintainers."
+section: "Introduction"
+order: 5
+---
+
+# Components & Styles
+
+## Purpose
+
+This page documents the building blocks of the documentation system. It is intended for authors and maintainers who need to understand how components look, when each component should be used, and how to compose documents consistently. This page should be referenced when writing or modifying documentation. Visual consistency is enforced through shared components—changing a component's styles should be validated against the examples on this page.
+
+## Typography Primitives
+
+The documentation system uses consistent typography for headings, paragraphs, and inline elements. These primitives form the foundation of readable documentation.
+
+### Headings
+
+## H2 Heading
+
+Headings provide document structure and hierarchy. Use H2 for major sections within a document.
+
+### H3 Heading
+
+Use H3 for subsections within H2 sections. Maintain a clear hierarchy: H1 (title) → H2 (sections) → H3 (subsections).
+
+### Paragraph Text
+
+Paragraphs are the primary content container. They use comfortable line height and spacing for readability. Keep paragraphs focused and scannable—aim for 3–5 sentences per paragraph when possible. Long paragraphs become walls of text that reduce comprehension.
+
+### Inline Emphasis
+
+Use **bold text** for strong emphasis on important terms or concepts. Use *italic text* for subtle emphasis, citations, or when introducing new terminology. Avoid overusing emphasis—let the content carry meaning naturally.
+
+### Inline Code
+
+Use `inline code` for technical terms, file names, property names, and short code snippets. Inline code uses a monospace font and subtle background to distinguish it from regular text. For longer code examples, use code blocks instead.
+
+### Keyboard Keys
+
+Use the `<Kbd>` component for keyboard shortcuts and key names. For example, press <Kbd>Esc</Kbd> to close dialogs, or use <Kbd>Cmd</Kbd> + <Kbd>K</Kbd> to open search. Keyboard keys are styled distinctly from inline code to indicate physical input.
+
+### Links
+
+Links use [underlined dotted styling](/docs/getting-started) to distinguish them from regular text. Internal links should use relative paths like `/docs/core/ticket-core-properties`. External links should open in new tabs when appropriate. Keep link text descriptive—avoid "click here" or "read more" without context.
+
+## Content Components
+
+### Callout
+
+**When to use:** Use Callouts to highlight important information, warnings, tips, or notes that readers should notice. Callouts draw attention without disrupting the reading flow.
+
+**When not to use:** Don't use Callouts for every piece of information—overuse reduces their impact. Avoid using Callouts for information that belongs in the main text flow or for decorative purposes.
+
+<Callout type="note" title="Note">
+This is a note callout. Use it for general information, reminders, or contextual details that supplement the main content.
+</Callout>
+
+<Callout type="info" title="Information">
+This is an info callout. Use it for helpful tips, additional context, or informational content that readers might find useful.
+</Callout>
+
+<Callout type="warning" title="Warning">
+This is a warning callout. Use it for important cautions, potential issues, or things readers should be aware of to avoid problems.
+</Callout>
+
+<Callout type="success" title="Success">
+This is a success callout. Use it to indicate positive outcomes, confirmations, or successful completion of steps.
+</Callout>
+
+**MDX usage:**
+```mdx
+<Callout type="note" title="Note">
+This is a note callout.
+</Callout>
+
+<Callout type="info" title="Information">
+This is an info callout.
+</Callout>
+
+<Callout type="warning" title="Warning">
+This is a warning callout.
+</Callout>
+
+<Callout type="success" title="Success">
+This is a success callout.
+</Callout>
+```
+
+### Definition
+
+**When to use:** Use Definition blocks for controlled vocabulary—terms that have specific meanings in your documentation context. Definitions help establish shared understanding of key concepts.
+
+**When not to use:** Don't use Definition blocks for terms that are self-explanatory or already well-understood. Avoid using them for every technical term—reserve them for concepts that need explicit definition.
+
+<Definition term="Documentation Component">
+A reusable MDX component that provides consistent styling and behavior across documentation. Components enforce visual consistency and reduce authoring overhead while maintaining accessibility standards.
+</Definition>
+
+**MDX usage:**
+```mdx
+<Definition term="Term Name">
+Definition text that explains what the term means in this context.
+</Definition>
+```
+
+### FieldTable
+
+**When to use:** Use FieldTable for structured data that describes properties, fields, or attributes. FieldTable provides consistent styling, accessibility features, and responsive behavior for tabular data.
+
+**When not to use:** Don't use FieldTable for simple two-column lists or content that doesn't benefit from table structure. Avoid using raw markdown tables—FieldTable is preferred for consistency and accessibility.
+
+<FieldTable
+  rows={[
+    {
+      field: "Component Name",
+      type: "String",
+      required: "Yes",
+      purpose: "The name of the component as it appears in MDX usage."
+    },
+    {
+      field: "When to Use",
+      type: "Guideline",
+      required: "Yes",
+      purpose: "Clear guidance on when this component is appropriate for the content."
+    },
+    {
+      field: "When Not to Use",
+      type: "Guideline",
+      required: "Yes",
+      purpose: "Clear guidance on when this component should be avoided or replaced with alternatives."
+    }
+  ]}
+/>
+
+**MDX usage:**
+```mdx
+<FieldTable
+  rows={[
+    {
+      field: "Field Name",
+      type: "Type",
+      required: "Yes",
+      purpose: "Description of the field's purpose."
+    }
+  ]}
+/>
+```
+
+### DoDont
+
+**When to use:** Use DoDont blocks to clearly contrast correct and incorrect approaches, best practices and anti-patterns, or recommended and discouraged behaviors. The side-by-side format makes comparisons easy to scan.
+
+**When not to use:** Don't use DoDont for simple lists of guidelines—use regular bullet lists instead. Avoid using DoDont when there's no clear contrast to show, or when the content doesn't benefit from the two-column format.
+
+<DoDont
+  doTitle="Do"
+  dontTitle="Don't"
+  doItems={[
+    "Use components consistently across documentation",
+    "Reference this page when unsure about component usage",
+    "Keep component examples realistic and relevant"
+  ]}
+  dontItems={[
+    "Create new components without documenting them here",
+    "Use components in ways that break accessibility",
+    "Mix component styles or create custom variations"
+  ]}
+/>
+
+**MDX usage:**
+```mdx
+<DoDont
+  doTitle="Do"
+  dontTitle="Don't"
+  doItems={[
+    "First do item",
+    "Second do item"
+  ]}
+  dontItems={[
+    "First don't item",
+    "Second don't item"
+  ]}
+/>
+```
+
+### Steps / Step
+
+**When to use:** Use Steps and Step components for sequential processes, procedures, or workflows that have a clear order. The numbered format helps readers follow multi-step instructions.
+
+**When not to use:** Don't use Steps for non-sequential lists or when order doesn't matter. Avoid using Steps for very short processes (2 steps or fewer)—regular numbered lists work better for simple sequences.
+
+<Steps>
+  <Step title="Review the component reference">
+    Before using a component, check this page to understand its purpose, when to use it, and how it should look.
+  </Step>
+  <Step title="Choose the appropriate component">
+    Select the component that best matches your content needs. Consider accessibility and consistency when choosing.
+  </Step>
+  <Step title="Use the component correctly">
+    Follow the MDX usage examples and maintain consistency with existing documentation. Test that the component renders correctly.
+  </Step>
+</Steps>
+
+**MDX usage:**
+```mdx
+<Steps>
+  <Step title="Step Title">
+    Step content and description.
+  </Step>
+  <Step title="Another Step">
+    More step content.
+  </Step>
+</Steps>
+```
+
+### Quote
+
+**When to use:** Use Quote blocks for attributed quotes, testimonials, or excerpts from other sources. Quotes provide visual distinction for quoted content and support proper attribution.
+
+**When not to use:** Don't use Quote blocks for regular blockquotes or content that isn't actually quoted. Avoid using Quote for emphasis—use Callouts or other components instead.
+
+<Quote author="Documentation Team" source="Style Guide">
+Good documentation components should be invisible—readers should focus on content, not formatting. Components exist to support clarity and consistency, not to draw attention to themselves.
+</Quote>
+
+**MDX usage:**
+```mdx
+<Quote author="Author Name" source="Source">
+Quote text goes here.
+</Quote>
+
+<Quote author="Author Name">
+Quote without source.
+</Quote>
+
+<Quote>
+Quote without attribution.
+</Quote>
+```
+
+### Divider
+
+**When to use:** Use Divider to separate major conceptual sections within a document. Dividers provide visual breathing room between distinct topics or sections.
+
+**When not to use:** Don't use Divider between every paragraph or section—overuse creates visual noise. Avoid using Divider for minor transitions—let headings and spacing handle most section breaks.
+
+This is content before a divider. Dividers should only appear between major conceptual sections, not between every paragraph or minor transition.
+
+<Divider />
+
+This is content after a divider. The divider provides visual separation between distinct topics or major sections of a document.
+
+**MDX usage:**
+```mdx
+<Divider />
+```
+
+### Kbd
+
+**When to use:** Use Kbd for keyboard shortcuts, key names, and physical input indicators. Kbd provides visual distinction for keys that users press.
+
+**When not to use:** Don't use Kbd for general code or technical terms—use inline code instead. Avoid using Kbd for non-keyboard input or when the key context isn't relevant.
+
+Press <Kbd>Esc</Kbd> to close dialogs. Use <Kbd>Cmd</Kbd> + <Kbd>K</Kbd> to open search. Common shortcuts include <Kbd>Tab</Kbd> for navigation and <Kbd>Enter</Kbd> to confirm actions.
+
+**MDX usage:**
+```mdx
+Press <Kbd>Esc</Kbd> to close.
+
+Use <Kbd>Cmd</Kbd> + <Kbd>K</Kbd> for shortcuts.
+```
+
+### Tag
+
+**When to use:** Use Tag for semantic categorization and conceptual grouping. Tags help readers understand the conceptual category or theme of content. They work well for indicating risk levels, regulatory context, or domain areas.
+
+**When not to use:** Don't use Tag for free-form labels or status indicators. Avoid using Tag for information that belongs in the main text or for decorative purposes. Tags are semantic markers, not visual decorations.
+
+<Tag>Risk</Tag> <Tag>Regulatory</Tag> <Tag>Payments</Tag>
+
+**MDX usage:**
+```mdx
+<Tag>Risk</Tag>
+<Tag>Regulatory</Tag>
+<Tag>Payments</Tag>
+```
+
+## Tables & Data Density
+
+FieldTable is preferred over raw markdown tables for several reasons: consistency across documentation, built-in accessibility features (proper scope attributes, screen reader support), and responsive behavior on small screens. FieldTable also provides better readability with appropriate spacing and hover states.
+
+When displaying longer text in tables, FieldTable handles wrapping gracefully:
+
+<FieldTable
+  rows={[
+    {
+      field: "Component",
+      type: "MDX Component",
+      required: "Yes",
+      purpose: "A reusable component that provides consistent styling and behavior. Components should be documented on this reference page with usage examples and guidelines."
+    },
+    {
+      field: "Typography Primitive",
+      type: "Markdown Element",
+      required: "Yes",
+      purpose: "Basic markdown elements like headings, paragraphs, and inline formatting. These form the foundation of readable documentation and should be used consistently."
+    },
+    {
+      field: "Composition",
+      type: "Guideline",
+      required: "Yes",
+      purpose: "The practice of combining components and primitives to create coherent documentation. Good composition maintains visual hierarchy, readability, and consistency while serving the reader's needs."
+    }
+  ]}
+/>
+
+## Composition Guidelines
+
+Follow these guidelines when composing documentation:
+
+- Always introduce FieldTable with a heading or brief explanatory text—never drop a table into content without context
+- Avoid stacking more than two Callouts in a row—too many callouts create visual noise and reduce their impact
+- Prefer DoDont blocks over long warning paragraphs—the side-by-side format is more scannable
+- Use Divider only between conceptual sections, not between every paragraph or minor transition
+- Keep sections short and scannable—aim for 3–5 paragraphs per section when possible
+- Use Definition blocks sparingly—only for terms that truly need explicit definition in your context
+- Maintain consistent heading hierarchy—don't skip levels (H2 → H3, not H2 → H4)
+- Use Steps for sequential processes, but regular lists for non-sequential information
+- Keep FieldTable rows focused—if a table needs more than 6–8 rows, consider splitting it
+- Reference this page when unsure about component usage or styling
+
+<Divider />
+
+## Relationship to Other Docs
+
+This page serves a specific role in the documentation ecosystem:
+
+- **Design System** documents the complete typography, spacing, colors, and design tokens used throughout
+- **Getting Started** explains how to write documentation, including frontmatter structure, folder organization, and writing style guidelines
+- **This page** explains what building blocks exist, how they look, and when to use them
+- **Core documentation pages** (like Ticket Core Properties) rely on these components to maintain visual consistency and accessibility
+
+Together, these pages provide authors with everything needed to create consistent, accessible, and well-structured documentation.
+
+## Next
+
+- [Design System](/docs/introduction/design-system) - Complete typography, spacing, and color reference
+- [Getting Started](/docs/getting-started) - How to write and structure documentation
+- [Ticket Core Properties](/docs/core/ticket-core-properties) - Example of component usage in practice

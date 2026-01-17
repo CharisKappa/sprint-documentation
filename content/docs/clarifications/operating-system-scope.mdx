@@ -1,0 +1,188 @@
+---
+title: "Operating System Scope"
+description: "Understanding how operating system scope differs from market and area of focus."
+section: "Clarifications"
+order: 30
+---
+
+# Operating System Scope
+
+Operating System Scope is a core property that specifies the **technical platform** where design work will be implemented. It's separate from market segmentation and area of focus, serving a distinct purpose in our ticket system.
+
+## What It Is
+
+Operating System Scope answers: "On which platform(s) will this design be implemented?"
+
+This property helps:
+- Engineering teams understand implementation requirements
+- Designers know which platform constraints to consider
+- Project managers allocate the right technical resources
+- QA teams plan testing across platforms
+
+## Why It's Separate
+
+Operating System Scope is **independent** from:
+
+### Market Applicability
+
+A feature might be for a specific market but run on multiple platforms:
+
+**Example**: Enterprise SSO login
+- **Market Applicability**: "Enterprise Customers" (who it's for)
+- **Operating System Scope**: "iOS, Android, Web" (where it runs)
+
+The market is about **who**, the OS scope is about **where**.
+
+### Area of Focus
+
+Area of Focus is about the product area, not the platform:
+
+**Example**: Mobile payment feature
+- **Area of Focus**: "Mobile App" (product area)
+- **Operating System Scope**: "iOS, Android" (platforms)
+
+## Common Values
+
+### Single Platform
+
+- `iOS` - iOS app only
+- `Android` - Android app only
+- `Web` - Web platform only
+- `Desktop` - Desktop application
+
+### Multiple Platforms
+
+- `iOS, Android` - Both mobile platforms
+- `iOS, Android, Web` - All platforms
+- `Web, Desktop` - Web and desktop
+
+### All Platforms
+
+- `All` - Every platform we support
+
+## Examples
+
+### Example 1: Platform-Specific Feature
+
+**Ticket**: Design iOS dark mode toggle
+
+- **Operating System Scope**: `iOS`
+- **Market Applicability**: `All Markets` (dark mode is for everyone)
+- **Area of Focus**: `Mobile App`
+
+<Callout type="note">
+Even though dark mode might eventually come to other platforms, this specific ticket is scoped to iOS only.
+</Callout>
+
+### Example 2: Cross-Platform Feature
+
+**Ticket**: Design new onboarding flow
+
+- **Operating System Scope**: `iOS, Android, Web`
+- **Market Applicability**: `Consumer Segment`
+- **Area of Focus**: `User Onboarding`
+
+This feature needs to work across all three platforms, even though it's targeted at consumers.
+
+### Example 3: Web-Only Feature
+
+**Ticket**: Design admin dashboard
+
+- **Operating System Scope**: `Web`
+- **Market Applicability**: `Internal Tools`
+- **Area of Focus**: `Admin Tools`
+
+Admin tools are typically web-only, regardless of market.
+
+## Platform-Specific Considerations
+
+### iOS
+
+- Human Interface Guidelines
+- App Store requirements
+- Native iOS patterns and components
+- Screen sizes and safe areas
+
+### Android
+
+- Material Design guidelines
+- Google Play requirements
+- Android-specific patterns
+- Various screen sizes and densities
+
+### Web
+
+- Browser compatibility
+- Responsive design requirements
+- Accessibility standards (WCAG)
+- Cross-browser testing needs
+
+<Definition term="Operating System Scope">
+The technical platform or operating system where design work will be implemented. This property helps teams understand implementation requirements and platform-specific constraints.
+</Definition>
+
+## When to Use "All"
+
+Use "All" when:
+
+- The feature is truly platform-agnostic
+- The design applies equally to all platforms
+- Platform-specific implementation details are handled separately
+
+**Example**: Design system color tokens
+- **Operating System Scope**: `All`
+- The tokens work the same way across all platforms
+
+## Best Practices
+
+1. **Be specific**: If it's only one platform, don't say "All"
+2. **Consider implementation**: Think about where the code will actually run
+3. **Update if scope changes**: If a ticket expands to more platforms, update the property
+4. **Match reality**: The OS scope should match where engineering will implement it
+
+## Common Mistakes
+
+### Mistake 1: Confusing with Market
+
+❌ **Wrong**: 
+- Operating System Scope: "US Market"
+- This is a market, not a platform!
+
+✓ **Correct**:
+- Operating System Scope: "iOS, Android"
+- Market Applicability: "US Market"
+
+### Mistake 2: Using Area of Focus
+
+❌ **Wrong**:
+- Operating System Scope: "Mobile App"
+- This is an area, not a platform!
+
+✓ **Correct**:
+- Operating System Scope: "iOS, Android"
+- Area of Focus: "Mobile App"
+
+### Mistake 3: Being Too Vague
+
+❌ **Wrong**:
+- Operating System Scope: "Mobile"
+- Too vague - which mobile platforms?
+
+✓ **Correct**:
+- Operating System Scope: "iOS, Android"
+
+## Summary
+
+Operating System Scope is about the **technical platform**, not markets or product areas. It helps teams understand:
+
+- Where the code will run
+- Which platform guidelines to follow
+- What technical constraints exist
+- How to allocate engineering resources
+
+<Divider />
+
+## Related Documentation
+
+- [Ticket Core Properties](/docs/core/ticket-core-properties) - Complete reference for all properties
+- [Market Applicability vs Dependency](/docs/clarifications/market-applicability-vs-dependency) - Understanding market properties

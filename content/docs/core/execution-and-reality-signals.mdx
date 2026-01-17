@@ -1,0 +1,198 @@
+---
+title: "Execution & Reality Signals"
+description: "Per-ticket signals that capture delays, friction, and deviations between planned and actual execution. Foundation for evidence-based retrospectives."
+section: "Core"
+order: 30
+---
+
+# Execution & Reality Signals
+
+## Purpose
+
+Execution & Reality Signals describe what actually happened during execution, regardless of original planning. These properties are observational and diagnostic—they exist to expose friction, delay causes, and systemic issues, not to evaluate people or performance. They apply to tickets of any size when relevant signals are present. These signals form the foundation for evidence-based retrospectives by providing concrete data about execution patterns rather than relying on memory or assumptions.
+
+<Definition term="Execution & Reality Signals">
+Per-ticket signals that capture delays, friction, and deviations between planned and actual execution. These observational properties enable teams to identify systemic issues and patterns across work, supporting data-driven process improvement.
+</Definition>
+
+## Applicability
+
+These signals are captured per ticket, but not all fields apply to all tickets. Fields are only filled when a signal is present—there is no forced completion. A ticket that completed smoothly may have few or no execution signals filled. A ticket that encountered delays or friction will have multiple signals that help diagnose what happened. This selective approach ensures the data remains meaningful and doesn't become process overhead.
+
+## Data Contract
+
+### Delivery Outcome
+
+<FieldTable
+  rows={[
+    {
+      field: "Delivered This Sprint",
+      type: "Yes / No",
+      required: "No",
+      purpose: "Indicates whether the ticket was completed within the sprint it was planned for. Used to track delivery cadence and identify rollover patterns."
+    },
+    {
+      field: "Rolled Over",
+      type: "Yes / No",
+      required: "No",
+      purpose: "Indicates whether the ticket moved to a subsequent sprint. Rollover is an observation, not a failure—it signals that initial planning assumptions didn't match execution reality."
+    }
+  ]}
+/>
+
+Rollover is an observation, not a failure. When tickets roll over, it indicates a gap between planning assumptions and execution reality. This signal helps identify patterns: are certain ticket types more likely to roll over? Do specific delay reasons correlate with rollover? Understanding these patterns enables better planning and risk management.
+
+### Delay & Blocking
+
+<FieldTable
+  rows={[
+    {
+      field: "Delayed",
+      type: "Yes / No",
+      required: "No",
+      purpose: "Indicates whether the ticket experienced delays during execution. A binary signal that triggers further analysis through delay reasons."
+    },
+    {
+      field: "Primary Delay Reason",
+      type: "Enum (single-select)",
+      required: "Conditional",
+      purpose: "The single most significant cause of delay. Allowed values: External stakeholder feedback, Product decision pending, Legal / Compliance clarification, Engineering dependency, Research dependency, Priority shift, Underestimated complexity, Capacity overload, Other. Only ONE primary reason should be selected to maintain signal clarity."
+    }
+  ]}
+/>
+
+Only ONE primary reason should be selected. While multiple factors may contribute to delays, selecting a single primary reason maintains signal clarity and enables pattern analysis. If multiple reasons are equally significant, choose the one that occurred first or had the most blocking impact. This constraint forces prioritization and prevents signal dilution.
+
+### Execution Friction Signals
+
+<FieldTable
+  rows={[
+    {
+      field: "Scope Changed During Execution",
+      type: "Yes / No",
+      required: "No",
+      purpose: "Indicates whether the ticket's scope changed after work began. Signals planning clarity issues or shifting requirements."
+    },
+    {
+      field: "Feedback Arrived Late",
+      type: "Yes / No",
+      required: "No",
+      purpose: "Indicates whether critical feedback arrived later than expected, causing rework or delays. Signals stakeholder engagement or review process issues."
+    },
+    {
+      field: "Conflicting Stakeholder Input",
+      type: "Yes / No",
+      required: "No",
+      purpose: "Indicates whether stakeholders provided conflicting direction or requirements. Signals ownership or decision-making clarity issues."
+    },
+    {
+      field: "Ownership Unclear During Execution",
+      type: "Yes / No",
+      required: "No",
+      purpose: "Indicates whether decision ownership became unclear during execution, causing delays or rework. Signals stakeholder identification or planning issues."
+    }
+  ]}
+/>
+
+These are binary signals, not qualitative judgments. Each field captures a specific type of friction that occurred during execution. A "Yes" answer is evidence of a pattern, not a judgment about quality or performance. Multiple "Yes" answers on a single ticket may indicate systemic issues in planning, stakeholder management, or process design.
+
+### Effort Reality
+
+<FieldTable
+  rows={[
+    {
+      field: "Estimated Weight",
+      type: "Enum (S / M / L)",
+      required: "No",
+      purpose: "The weight assigned to the ticket before execution began. Captures initial effort estimation for comparison with actual experience."
+    },
+    {
+      field: "Actual Perceived Weight",
+      type: "Enum (S / M / L)",
+      required: "No",
+      purpose: "The weight that best describes the actual effort required during execution. Captures retrospective assessment of effort reality."
+    }
+  ]}
+/>
+
+The delta between estimated and actual weight matters more than the absolute value. When estimated and actual weights match, it indicates accurate initial assessment. When they differ, it reveals estimation patterns: are certain ticket types consistently underestimated? Do specific areas of focus tend to be more complex than expected? Understanding these patterns improves future estimation accuracy.
+
+## Rules & Guardrails
+
+<DoDont
+  doTitle="Do"
+  dontTitle="Don't"
+  doItems={[
+    "Capture signals honestly, even if they reveal uncomfortable patterns",
+    "Select a single primary delay reason to maintain signal clarity",
+    "Treat 'Yes' answers as evidence of patterns, not blame or judgment",
+    "Use patterns across multiple tickets to identify systemic issues",
+    "Fill fields only when signals are actually present",
+    "Focus on what happened, not why it happened (that's for retrospectives)"
+  ]}
+  dontItems={[
+    "Fill fields preemptively when no signals are present",
+    "Use these signals to judge individual performance or capability",
+    "Over-explain delays in free text fields (keep it factual)",
+    "Change historical signals retroactively to improve appearance",
+    "Select multiple primary delay reasons (choose the most significant)",
+    "Skip these fields because a ticket completed successfully"
+  ]}
+/>
+
+## Examples
+
+<ExampleRow
+  label="Medium Ticket with Decision Bottlenecks"
+  metadata={[
+    { key: "Ticket Size", value: "M" },
+    { key: "Ticket Type", value: "Exploration" },
+    { key: "Delivered This Sprint", value: "No" },
+    { key: "Rolled Over", value: "Yes" },
+    { key: "Delayed", value: "Yes" },
+    { key: "Primary Delay Reason", value: "Product decision pending" },
+    { key: "Scope Changed During Execution", value: "Yes" },
+    { key: "Feedback Arrived Late", value: "Yes" },
+    { key: "Conflicting Stakeholder Input", value: "Yes" },
+    { key: "Ownership Unclear During Execution", value: "No" }
+  ]}
+  description="This example reveals upstream decision bottlenecks. The ticket experienced multiple friction signals, but the primary delay reason was 'Product decision pending.' This pattern, when seen across multiple tickets, indicates a systemic issue: product decisions are not being made quickly enough to support design execution. The friction signals (scope change, late feedback, conflicting input) are symptoms of the underlying decision-making bottleneck."
+/>
+
+<ExampleRow
+  label="Large Ticket with Weight Mismatch"
+  metadata={[
+    { key: "Ticket Size", value: "L" },
+    { key: "Ticket Type", value: "Redesign" },
+    { key: "Market Applicability", value: "Global" },
+    { key: "Delivered This Sprint", value: "No" },
+    { key: "Rolled Over", value: "Yes" },
+    { key: "Delayed", value: "Yes" },
+    { key: "Primary Delay Reason", value: "Underestimated complexity" },
+    { key: "Estimated Weight", value: "M" },
+    { key: "Actual Perceived Weight", value: "L" },
+    { key: "Scope Changed During Execution", value: "No" },
+    { key: "Feedback Arrived Late", value: "No" }
+  ]}
+  description="This example demonstrates how weight mismatch and market breadth combine to cause rollover. The ticket was estimated as Medium but experienced as Large, indicating initial complexity assessment was inaccurate. Combined with Global market scope, the actual effort exceeded planning assumptions. The rollover and delay are outcomes of this mismatch, not failures of execution. This pattern helps teams recognize when certain ticket characteristics (like global scope) may require more conservative estimation."
+/>
+
+<Divider />
+
+## Relationship to Other Property Layers
+
+These signals work together with other property layers to provide comprehensive diagnostic insight:
+
+- **Identity Layer (Ticket Core Properties)**: Defines what the work is—the ticket's identity, scope, market applicability, and structural context. This establishes the baseline: what are we building?
+
+- **Planning & Intent Properties**: Defines what was known before starting—clarity, assumptions, and known risks at the beginning. This establishes expectations: what did we know when we began?
+
+- **Execution & Reality Signals**: Captures what actually happened—delays, friction, and deviations from plan. This establishes reality: what actually occurred?
+
+Insights emerge by comparing layers, not inspecting them in isolation. When a ticket with clear planning (all Planning & Intent fields marked "Yes") still experiences delays, it suggests execution process issues rather than planning gaps. When a ticket with unclear planning (several "No" answers) completes smoothly, it suggests the team adapted well or the complexity was lower than expected. These cross-layer comparisons enable evidence-based process improvement.
+
+## Next
+
+- [Ticket Core Properties](/docs/core/ticket-core-properties) - The identity and context layer for design tickets
+- [Planning & Intent Properties](/docs/core/planning-and-intent-properties) - What was known before execution started
+- Sprint-Level Diagnostics & Patterns (coming next) - Analyzing patterns across tickets and sprints

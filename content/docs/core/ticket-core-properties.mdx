@@ -1,0 +1,242 @@
+---
+title: "Ticket Core Properties"
+description: "How to correctly fill Design Jira tickets so diagnostics and retros work."
+section: "Core"
+order: 10
+tags: ["Operational", "Ticket-level", "Jira", "Required"]
+---
+
+# Ticket Core Properties
+
+Every Design ticket in Jira must include these properties to enable accurate diagnostics, support sprint retrospectives, and provide essential context about scope, dependencies, and market applicability.
+
+<Callout type="info" title="Intent">
+**Why this exists:** These properties enable accurate diagnostics, support sprint retrospectives, and provide essential context about scope, dependencies, and market applicability. **When to use:** Fill these fields for every Design ticket in Jira. **Not for:** Customer segments, detailed dependency descriptions, or platform-agnostic work that doesn't need platform specification.
+</Callout>
+
+<div className="text-sm text-muted-foreground mb-6 not-prose">
+  <strong>Related:</strong> Used by <a href="/docs/core/sprint-level-diagnostics-and-patterns" className="text-primary hover:underline">Sprint Diagnostics</a> • Depends on <a href="/docs/clarifications/market-applicability-vs-dependency" className="text-primary hover:underline">Market Applicability</a>, <a href="/docs/clarifications/operating-system-scope" className="text-primary hover:underline">Operating System Scope</a>
+</div>
+
+## 🎫 Ticket Reference
+
+Use these fields to identify and trace the ticket back to Jira.
+
+<FieldTable
+  rows={[
+    {
+      field: "Ticket ID",
+      type: "Text",
+      required: "Yes",
+      description: "Unique identifier from Jira",
+      purpose: "Copy the ticket ID from Jira (e.g., DT-2024-045). Use this for traceability and linking."
+    },
+    {
+      field: "Ticket Title",
+      type: "Text",
+      required: "Yes",
+      description: "Descriptive title summarizing the work",
+      purpose: "Write a descriptive title that summarizes the work. This enables quick identification and searchability."
+    }
+  ]}
+/>
+
+## 👤 Ownership & Time
+
+Use these fields to track who owns the ticket and when it's being worked on.
+
+<FieldTable
+  rows={[
+    {
+      field: "Owner",
+      type: "Text",
+      required: "Yes",
+      description: "Primary person responsible for the ticket",
+      purpose: "Enter the name of the primary person responsible for this ticket. Used for accountability and resource tracking."
+    },
+    {
+      field: "Sprint",
+      type: "Text/Number",
+      required: "Yes",
+      description: "Sprint identifier where work occurs",
+      purpose: "Enter the sprint identifier where this work occurs (e.g., Sprint 23). Enables sprint-level diagnostics and retro analysis."
+    }
+  ]}
+/>
+
+## 🏷️ Work Classification
+
+Use these fields to categorize the type of work and which product area it belongs to.
+
+<FieldTable
+  rows={[
+    {
+      field: "Ticket Type",
+      type: "Enum (single-select)",
+      required: "Yes",
+      description: "Category of work",
+      purpose: "Select the category that best describes this work. Choose one: Improvement, Redesign, Exploration, Research, Enablement, or Maintenance / Support."
+    },
+    {
+      field: "Area of Focus",
+      type: "Enum (single-select)",
+      required: "Yes",
+      description: "High-level product area or domain",
+      purpose: "Select the high-level product area or domain this work belongs to. Choose one: Payments, RG Limits, My Account, KYC, or Cross-cutting / Systemic."
+    }
+  ]}
+/>
+
+## 🌍 Market Applicability
+
+Use these fields to describe how broadly the work must apply across regulated markets. <span className="text-xs text-muted-foreground italic">(Market Applicability describes how broadly work applies across regulated markets: Single-Market, Multi-Market, or Global. This is market scope, not customer segments.)</span>
+
+<FieldTable
+  rows={[
+    {
+      field: "Market Applicability",
+      type: "Enum (single-select)",
+      required: "Yes",
+      description: "How broadly work applies across regulated markets",
+      purpose: "Select how broadly this work must apply across regulated markets. Choose one: Single-Market, Multi-Market, or Global. This describes market scope, not customer segments."
+    },
+    {
+      field: "Markets Affected",
+      type: "Multi-select",
+      required: "Conditional",
+      description: "Specific markets impacted",
+      purpose: "Select the specific markets impacted (US, UK, EU, APAC, etc.). See rules below for how this relates to Market Applicability."
+    }
+  ]}
+/>
+
+### Rules
+
+- If Market Applicability is **Single-Market**: Select exactly 1 market
+- If Market Applicability is **Multi-Market**: Select 2 or more markets
+- If Market Applicability is **Global**: Markets Affected is optional (you can select ALL or leave empty)
+
+## 💻 Platform & Operating System Context
+
+Use this field to specify which technical platform will implement the design. <span className="text-xs text-muted-foreground italic">(Operating System Scope is the technical platform where design will be implemented: Web, iOS, Android, or Cross-platform. This is separate from market scope and product area.)</span>
+
+<FieldTable
+  rows={[
+    {
+      field: "Operating System Scope",
+      type: "Enum (single-select)",
+      required: "Yes",
+      description: "Technical platform where design will be implemented",
+      purpose: "Select the technical platform where this design will be implemented. Choose one: Web, iOS, Android, or Cross-platform. This is separate from market scope and product area."
+    }
+  ]}
+/>
+
+## 🚩 Structural Context Flags
+
+Use these fields to flag tickets that require special handling or are blocked by dependencies. <span className="text-xs text-muted-foreground italic">(Cross-team Dependency is a boolean flag indicating whether the ticket is blocked by work from another team. Dependency details belong in a separate notes field.)</span>
+
+<FieldTable
+  rows={[
+    {
+      field: "Regulatory Sensitive",
+      type: "Boolean",
+      required: "Yes",
+      description: "Indicates if ticket requires legal/compliance review",
+      purpose: "Select Yes if this ticket requires legal or compliance review. Select No if it does not. Flags tickets needing special handling for regulatory requirements."
+    },
+    {
+      field: "Cross-team Dependency",
+      type: "Boolean",
+      required: "Yes",
+      description: "Indicates whether ticket depends on work from another team",
+      purpose: "Select Yes if this ticket depends on work from another team that must be completed first. Select No if it does not. Put dependency details (which team, what work) in a separate notes field, not in this boolean."
+    }
+  ]}
+/>
+
+### Rules
+
+- If you select **Yes** for Cross-team Dependency: You must add details about the dependency in a separate notes field (which team, what work is needed)
+- If you select **No** for Cross-team Dependency: No additional action needed
+
+## 📋 Rules
+
+<RulesTable
+  rows={[
+    {
+      rule: "Market Applicability",
+      do: "Use to describe market scope (Single-Market, Multi-Market, Global)",
+      dont: "Use for customer segments (it's about market scope)"
+    },
+    {
+      rule: "Markets Affected",
+      do: "Select exactly 1 market when Market Applicability is Single-Market; select 2+ markets when Multi-Market",
+      dont: "Select multiple markets when Single-Market; select only 1 market when Multi-Market"
+    },
+    {
+      rule: "Cross-team Dependency",
+      do: "Use boolean (Yes/No) to indicate blocking dependencies; put details in separate notes field",
+      dont: "Put dependency details (team names, descriptions) in the boolean field"
+    },
+    {
+      rule: "Operating System Scope",
+      do: "Select a single value (Web, iOS, Android, or Cross-platform)",
+      dont: "Select multiple values (it's single-select, not a list) or use 'All' (use 'Cross-platform' instead)"
+    },
+    {
+      rule: "Required Fields",
+      do: "Complete all required fields for accurate diagnostics; update properties when scope or dependencies change",
+      dont: "Leave required fields empty or use invalid enum values"
+    },
+    {
+      rule: "Field Separation",
+      do: "Keep Operating System Scope separate from Market Applicability and Area of Focus",
+      dont: "Mix up Operating System Scope with Market Applicability or Area of Focus"
+    }
+  ]}
+/>
+
+## 💡 Examples
+
+<ExampleRow
+  label="Multi-Market Feature"
+  metadata={[
+    { key: "Market Applicability", value: "Multi-Market" },
+    { key: "Markets Affected", value: "US, UK, EU" },
+    { key: "Operating System Scope", value: "Cross-platform" },
+    { key: "Cross-team Dependency", value: "Yes" }
+  ]}
+  description="Correctly uses Multi-Market with 3 markets selected, and properly flags dependency separately from market scope."
+/>
+
+<ExampleRow
+  label="Single-Market Feature"
+  metadata={[
+    { key: "Market Applicability", value: "Single-Market" },
+    { key: "Markets Affected", value: "UK" },
+    { key: "Operating System Scope", value: "Web" },
+    { key: "Regulatory Sensitive", value: "Yes" }
+  ]}
+  description="Correctly uses Single-Market with exactly 1 market, and properly flags regulatory sensitivity."
+/>
+
+<ExampleRow
+  label="Global Feature"
+  metadata={[
+    { key: "Market Applicability", value: "Global" },
+    { key: "Markets Affected", value: "(optional)" },
+    { key: "Operating System Scope", value: "Cross-platform" },
+    { key: "Cross-team Dependency", value: "Yes" }
+  ]}
+  description="Correctly uses Global market applicability with optional markets, and properly separates platform scope from market scope."
+/>
+
+### Templates
+
+Ready-to-use templates for common scenarios:
+
+- [Multi-Market Feature Template](#) - Use for features that span multiple regulated markets
+- [Single-Market Feature Template](#) - Use for market-specific implementations
+- [Global Feature Template](#) - Use for features that apply universally
+- [Cross-team Dependency Template](#) - Use for tickets with external dependencies

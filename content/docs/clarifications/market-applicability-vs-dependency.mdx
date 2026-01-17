@@ -1,0 +1,147 @@
+---
+title: "Market Applicability vs Cross-team Dependency"
+description: "Understanding the difference between market characteristics and work dependencies."
+section: "Clarifications"
+order: 20
+---
+
+# Market Applicability vs Cross-team Dependency
+
+These two properties are often confused, but they serve very different purposes in our ticket system. Understanding the distinction is crucial for accurate tracking and diagnostics.
+
+## The Key Difference
+
+**Market Applicability** describes **who** the work is for (the customer segment or market).
+
+**Cross-team Dependency** describes **what work** must be completed first (a blocking dependency on another team).
+
+## Market Applicability
+
+Market Applicability answers: "Which market or customer segment does this ticket serve?"
+
+### Characteristics
+
+- Describes the **target audience** or **customer segment**
+- Is a **characteristic** of the ticket, not a dependency
+- Examples: "Enterprise Customers", "US Market Only", "Consumer Segment"
+
+### Example
+
+A ticket for "Add enterprise SSO login" has:
+- **Market Applicability**: "Enterprise Customers"
+
+This means the feature is **for** enterprise customers, but it doesn't mean we're **waiting** for the enterprise team to do something.
+
+## Cross-team Dependency
+
+Cross-team Dependency answers: "Is this ticket blocked by work from another team?"
+
+### Characteristics
+
+- Describes a **blocking work dependency**
+- Indicates that **another team must complete work** before this ticket can finish
+- Examples: "Security Team (API)", "Backend Team (endpoint)", "Legal Team (review)"
+
+### Example
+
+A ticket for "Add enterprise SSO login" might have:
+- **Cross-team Dependency**: "Backend Team (SSO endpoint)"
+
+This means the backend team must build the SSO endpoint **before** the design work can be completed.
+
+## Comparison Table
+
+| Aspect | Market Applicability | Cross-team Dependency |
+|---|---|---|
+| What it describes | How broadly the work must apply across regulated markets | Whether the ticket requires active collaboration/input beyond Design + FE |
+| Type | Scope signal | Dependency signal |
+| Question answered | "Who is this for, across markets?" | "Do we need other teams' input/work?" |
+| Can block ticket | Sometimes | Yes |
+| Example | Multi-Market (GR + CY + BR) | Yes (Legal review required) |
+
+## Real-World Examples
+
+### Example 1: Enterprise Feature
+
+**Ticket**: Design enterprise dashboard
+
+- **Market Applicability**: "Enterprise Customers" ✓
+  - This feature is **for** enterprise customers
+  
+- **Cross-team Dependency**: "Backend Team (enterprise API)" ✓
+  - We need the backend team to build the API **before** we can finish the design
+
+These are **both** present and serve different purposes.
+
+### Example 2: Consumer Feature
+
+**Ticket**: Design consumer onboarding flow
+
+- **Market Applicability**: "Consumer Segment" ✓
+  - This feature is **for** consumers
+  
+- **Cross-team Dependency**: None
+  - No other team's work is blocking this ticket
+
+### Example 3: Platform-Specific Feature
+
+**Ticket**: Design iOS dark mode
+
+- **Market Applicability**: "All Markets" (dark mode is for everyone)
+- **Cross-team Dependency**: "iOS Engineering Team (implementation)"
+
+<Callout type="info">
+Even though dark mode applies to all markets, we still need the iOS engineering team to implement it before the design work is complete.
+</Callout>
+
+## Common Mistakes
+
+### Mistake 1: Using Market Applicability for Dependencies
+
+❌ **Wrong**: 
+- Market Applicability: "Backend Team"
+- This is a dependency, not a market!
+
+✓ **Correct**:
+- Market Applicability: "Consumer Segment"
+- Cross-team Dependency: "Backend Team (API)"
+
+### Mistake 2: Using Cross-team Dependency for Markets
+
+❌ **Wrong**:
+- Cross-team Dependency: "Enterprise Customers"
+- This is a market, not a dependency!
+
+✓ **Correct**:
+- Market Applicability: "Enterprise Customers"
+- Cross-team Dependency: (leave empty if no dependency)
+
+## When Both Apply
+
+It's common for a ticket to have **both** properties:
+
+- **Market Applicability**: Describes who the feature is for
+- **Cross-team Dependency**: Describes what work must happen first
+
+These are independent and can both be true simultaneously.
+
+## Summary
+
+<Definition term="Market Applicability">
+The customer segment or market that a ticket serves. This is a characteristic of the ticket, describing who the work is for.
+</Definition>
+
+<Definition term="Cross-team Dependency">
+A blocking dependency on work from another team that must be completed before this ticket can be finished. This describes what work must happen first.
+</Definition>
+
+Remember:
+- **Market Applicability** = **Who** (customer/market)
+- **Cross-team Dependency** = **What work** (blocking dependency)
+
+<Divider />
+
+## Related Documentation
+
+- [Ticket Core Properties](/docs/core/ticket-core-properties) - Complete reference for all core properties
+- [Operating System Scope](/docs/clarifications/operating-system-scope) - Understanding platform scope

@@ -1,0 +1,180 @@
+---
+title: "Planning & Intent Properties"
+description: "Pre-execution signals that capture clarity, assumptions, and known risks before design work begins. Required for Medium and Large tickets."
+section: "Core"
+order: 20
+---
+
+# Planning & Intent Properties
+
+## Purpose
+
+Planning & Intent Properties exist to expose risk early in the design process. These properties are diagnostic, not evaluative—they help teams understand what was known (or unknown) before execution started. They are required only for Medium (M) and Large (L) tickets to balance signal quality with process overhead. For Small (S) tickets, the overhead of collecting these signals outweighs the diagnostic value.
+
+<Definition term="Planning & Intent Properties">
+Pre-execution signals that describe clarity, assumptions, and known risks before design work begins. These properties capture what teams knew or didn't know at the start, enabling better risk visibility and sprint planning.
+</Definition>
+
+## Applicability
+
+**Required for:** Medium (M) and Large (L) tickets
+
+**Optional for:** Small (S) tickets
+
+This rule exists to balance speed with signal quality. Small tickets move quickly and the overhead of collecting planning signals can slow down execution without providing meaningful diagnostic value. Medium and Large tickets have longer timelines and higher impact, making early risk visibility essential for successful delivery.
+
+## Data Contract
+
+### Entry & Framing
+
+<FieldTable
+  rows={[
+    {
+      field: "Entry Point",
+      type: "Enum (single-select)",
+      required: "Yes",
+      purpose: "How this ticket entered the system. Allowed values: Planned roadmap, Reactive request, Regulatory / compliance, Tech-driven, Ad-hoc support. Helps understand context and priority drivers."
+    },
+    {
+      field: "Problem Statement Exists",
+      type: "Yes / No",
+      required: "Yes",
+      purpose: "Indicates whether a clear problem statement was available before work began. Unclear framing creates scope churn and rework."
+    },
+    {
+      field: "Success Criteria Defined",
+      type: "Yes / No",
+      required: "Yes",
+      purpose: "Indicates whether success criteria were established before design work started. Missing criteria lead to unclear completion signals."
+    }
+  ]}
+/>
+
+Unclear framing creates scope churn. When problem statements or success criteria are missing, teams spend time clarifying requirements during execution rather than before it begins. This leads to rework, timeline shifts, and reduced confidence in delivery.
+
+### Stakeholders & Ownership
+
+<FieldTable
+  rows={[
+    {
+      field: "Stakeholders Known",
+      type: "Yes / No",
+      required: "Yes",
+      purpose: "Indicates whether key stakeholders were identified before work began. Missing stakeholders cause validation delays and late feedback."
+    },
+    {
+      field: "Decision Owner Identified",
+      type: "Yes / No",
+      required: "Yes",
+      purpose: "Indicates whether a single decision owner was identified before work began. Missing ownership causes validation delays and unclear approval paths."
+    }
+  ]}
+/>
+
+Missing ownership causes validation delays. When stakeholders or decision owners are unknown at the start, teams discover them during execution. This leads to late feedback, approval bottlenecks, and timeline extensions as new voices enter the process.
+
+### Dependencies & Constraints
+
+<FieldTable
+  rows={[
+    {
+      field: "Dependencies Declared",
+      type: "Yes / No",
+      required: "Yes",
+      purpose: "Indicates whether known dependencies were declared before work began. Helps identify blocking relationships early."
+    },
+    {
+      field: "Research Required",
+      type: "Yes / No",
+      required: "Yes",
+      purpose: "Indicates whether research or discovery work was identified as necessary before design execution. Signals uncertainty that may impact timelines."
+    },
+    {
+      field: "Regulatory Constraints Known",
+      type: "Yes / No",
+      required: "Yes",
+      purpose: "Indicates whether regulatory or compliance constraints were known before work began. Missing constraints create late-stage blockers."
+    }
+  ]}
+/>
+
+A "No" answer does not mean failure—it means risk visibility. These fields are diagnostic tools that help teams understand what they didn't know at the start. Identifying unknowns early allows for better planning, resource allocation, and timeline estimation.
+
+## Rules & Guardrails
+
+<DoDont
+  doTitle="Do"
+  dontTitle="Don't"
+  doItems={[
+    "Use these fields to surface unknowns early in the process",
+    "Mark 'No' honestly when information is missing or unclear",
+    "Update fields only if assumptions materially change during execution",
+    "Treat these as diagnostic signals, not performance indicators",
+    "Use 'No' answers to trigger conversations about risk and planning"
+  ]}
+  dontItems={[
+    "Treat this as a checklist to satisfy process requirements",
+    "Fill 'Yes' by default without verifying the information exists",
+    "Use these fields to judge individual or team performance",
+    "Change answers retroactively to make tickets look better",
+    "Skip these fields for M/L tickets to save time"
+  ]}
+/>
+
+## Examples
+
+<ExampleRow
+  label="Medium Ticket with Early Unknowns"
+  metadata={[
+    { key: "Ticket Size", value: "M" },
+    { key: "Ticket Type", value: "Exploration" },
+    { key: "Area of Focus", value: "Payments" },
+    { key: "Entry Point", value: "Reactive request" },
+    { key: "Problem Statement Exists", value: "Yes" },
+    { key: "Success Criteria Defined", value: "No" },
+    { key: "Stakeholders Known", value: "No" },
+    { key: "Decision Owner Identified", value: "No" },
+    { key: "Dependencies Declared", value: "Yes" },
+    { key: "Research Required", value: "Yes" },
+    { key: "Regulatory Constraints Known", value: "No" }
+  ]}
+  description="This is a healthy early signal, not a problem. The ticket has several 'No' answers, which indicates uncertainty at the start. This visibility allows the team to plan for research, identify stakeholders early, and set realistic expectations about timeline and scope. The 'No' answers are diagnostic—they help the team understand what needs to be discovered during execution."
+/>
+
+<ExampleRow
+  label="Large Ticket with Clear Planning"
+  metadata={[
+    { key: "Ticket Size", value: "L" },
+    { key: "Ticket Type", value: "Redesign" },
+    { key: "Market Applicability", value: "Multi-Market" },
+    { key: "Regulatory Sensitive", value: "Yes" },
+    { key: "Entry Point", value: "Regulatory / compliance" },
+    { key: "Problem Statement Exists", value: "Yes" },
+    { key: "Success Criteria Defined", value: "Yes" },
+    { key: "Stakeholders Known", value: "Yes" },
+    { key: "Decision Owner Identified", value: "Yes" },
+    { key: "Dependencies Declared", value: "Yes" },
+    { key: "Research Required", value: "No" },
+    { key: "Regulatory Constraints Known", value: "Yes" }
+  ]}
+  description="This ticket demonstrates how clear planning reduces sprint surprises. All planning fields are filled, dependencies are declared, and regulatory constraints are known upfront. This level of clarity enables accurate timeline estimation, proper resource allocation, and smooth execution without late-stage discoveries that derail delivery."
+/>
+
+<Divider />
+
+## Relationship to Other Properties
+
+These properties work together with other ticket metadata to provide a complete diagnostic picture:
+
+- **Identity Layer (Ticket Core Properties)**: Describes what the work is—the ticket's identity, scope, and structural context. This answers "what are we building?"
+
+- **Planning & Intent Properties**: Describes what we knew before starting—clarity, assumptions, and known risks. This answers "what did we know when we began?"
+
+- **Execution & Reality Signals** (coming next): Will describe what actually happened during execution—how reality compared to initial assumptions. This will answer "what actually occurred?"
+
+Together, these three layers enable comprehensive diagnostics: understanding what was planned, what was known, and what actually happened provides the full picture needed for effective retrospectives and process improvement.
+
+## Next
+
+- [Ticket Core Properties](/docs/core/ticket-core-properties) - The identity and context layer for design tickets
+- Execution & Reality Signals (coming next) - What actually happened during execution

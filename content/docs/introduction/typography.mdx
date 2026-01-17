@@ -1,0 +1,132 @@
+---
+title: "Typography"
+description: "Defines the typographic primitives used across interfaces and documentation."
+section: "Introduction"
+order: 1
+---
+
+# Typography
+
+Defines the typographic primitives used across interfaces and documentation.
+
+## Type Scale
+
+<FieldTable
+  rows={[
+    {
+      field: "H1",
+      type: "36px",
+      description: "Bold (700), Line height 1.15",
+      purpose: "First-level heading within article content."
+    },
+    {
+      field: "H2",
+      type: "24px",
+      description: "Semibold (600), Line height 1.25",
+      purpose: "Primary structural element for organizing content into main sections."
+    },
+    {
+      field: "H3",
+      type: "20px",
+      description: "Semibold (600), Line height 1.35",
+      purpose: "Used to break down H2 sections into smaller, focused topics."
+    },
+    {
+      field: "H4",
+      type: "18px",
+      description: "Medium (500), Line height 1.4",
+      purpose: "Further content organization within H3 sections."
+    },
+    {
+      field: "Body Text",
+      type: "16px",
+      description: "Normal (400), Line height 1.75",
+      purpose: "Optimized for comfortable reading with generous line height and spacing."
+    },
+    {
+      field: "Small Text",
+      type: "14px",
+      description: "Normal (400), Line height 1.5",
+      purpose: "Captions, metadata, and secondary information."
+    },
+    {
+      field: "Code (Inline)",
+      type: "15px",
+      description: "Monospace, Normal (400)",
+      purpose: "Technical terms, file names, property names, and short code snippets."
+    },
+    {
+      field: "Code (Block)",
+      type: "14px",
+      description: "Monospace, Normal (400), Line height 1.75",
+      purpose: "Multi-line code examples displayed in dedicated code blocks."
+    }
+  ]}
+/>
+
+## Heading Styles
+
+# H1 Heading (36px / 2.25rem)
+
+**Size:** 36px | **Weight:** Bold (700) | **Line Height:** 1.15 | **Letter Spacing:** -0.025em | **Margin Top:** 0 | **Margin Bottom:** 16px
+
+First-level heading within article content. Used sparingly, typically only if the article structure requires it.
+
+## H2 Heading (24px / 1.5rem)
+
+**Size:** 24px | **Weight:** Semibold (600) | **Line Height:** 1.25 | **Letter Spacing:** -0.025em | **Margin Top:** 40px | **Margin Bottom:** 12px | **Border:** Bottom border for visual separation
+
+Primary section headings. Generous top margin creates clear visual separation between major sections.
+
+### H3 Heading (20px / 1.25rem)
+
+**Size:** 20px | **Weight:** Semibold (600) | **Line Height:** 1.35 | **Letter Spacing:** -0.025em | **Margin Top:** 32px | **Margin Bottom:** 8px
+
+Subsection headings that break down H2 sections. Maintains hierarchy while keeping content organized.
+
+#### H4 Heading (18px / 1.125rem)
+
+**Size:** 18px | **Weight:** Medium (500) | **Line Height:** 1.4 | **Letter Spacing:** -0.025em | **Margin Top:** 24px | **Margin Bottom:** 8px
+
+Sub-subsection headings for further content organization within H3 sections.
+
+## Body Text
+
+This is body text displayed at its actual size (16px / 1rem). Body text uses a comfortable line height (1.75) for optimal readability.
+
+**Size:** 16px | **Line Height:** 1.75 (28px) | **Weight:** Normal (400) | **Margin Bottom:** 16px | **Margin Top:** 0
+
+## Font Families
+
+**Primary (Body):** System UI Sans-serif  
+`ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Inter', Arial, sans-serif`
+
+**Monospace (Code):** System UI Monospace  
+`ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, monospace`
+
+## Accessibility
+
+- Minimum 16px for body text
+- Avoid low-contrast text (reference Colors page for contrast requirements)
+- Avoid long line lengths (keep within 720px content width)
+- Avoid using weight alone to indicate hierarchy
+
+## Typography Guidelines
+
+**Do:**
+- Maintain heading hierarchy (H2 → H3, not H2 → H4)
+- Use bold and italic sparingly
+- Keep paragraphs within 720px content width
+- Allow generous spacing between sections
+
+**Don't:**
+- Skip heading levels
+- Overuse emphasis
+- Create walls of text
+- Use weight alone for hierarchy
+
+## Related
+
+- [Colors](/docs/introduction/colors) - Color primitives and semantic usage
+- [Components & Styles](/docs/introduction/components) - Component reference and usage
+- [Design System Overview](/docs/introduction/design-system) - Design System overview

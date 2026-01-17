@@ -1,0 +1,200 @@
+---
+title: "Components & Styles"
+description: "Catalog of documentation/UI components and the correct usage patterns."
+section: "Introduction"
+order: 3
+---
+
+# Components & Styles
+
+Catalog of documentation/UI components and the correct usage patterns.
+
+## Component Index
+
+- [Callout](#callout)
+- [Definition](#definition)
+- [FieldTable](#fieldtable)
+- [DoDont](#dodont)
+- [Steps / Step](#steps--step)
+- [Quote](#quote)
+- [Divider](#divider)
+- [Kbd](#kbd)
+- [Tag](#tag)
+
+## Callout
+
+Purpose: Highlight important information, warnings, tips, or notes that readers should notice.
+
+**Usage rules:**
+- Use for information that needs emphasis without disrupting reading flow
+- Don't use for every piece of information—overuse reduces impact
+- Avoid for information that belongs in main text flow
+
+<Callout type="note" title="Note">
+This is a note callout. Use it for general information, reminders, or contextual details that supplement the main content.
+</Callout>
+
+<Callout type="info" title="Information">
+This is an info callout. Use it for helpful tips, additional context, or informational content that readers might find useful.
+</Callout>
+
+<Callout type="warning" title="Warning">
+This is a warning callout. Use it for important cautions, potential issues, or things readers should be aware of to avoid problems.
+</Callout>
+
+<Callout type="success" title="Success">
+This is a success callout. Use it to indicate positive outcomes, confirmations, or successful completion of steps.
+</Callout>
+
+## Definition
+
+Purpose: Establish controlled vocabulary for terms that have specific meanings in the documentation context.
+
+**Usage rules:**
+- Use for terms that need explicit definition
+- Don't use for self-explanatory or well-understood terms
+- Reserve for concepts that establish shared understanding
+
+<Definition term="Documentation Component">
+A reusable MDX component that provides consistent styling and behavior across documentation. Components enforce visual consistency and reduce authoring overhead while maintaining accessibility standards.
+</Definition>
+
+## FieldTable
+
+Purpose: Display structured data that describes properties, fields, or attributes.
+
+**Usage rules:**
+- Use for structured data that benefits from table format
+- Don't use for simple two-column lists
+- Prefer over raw markdown tables for consistency and accessibility
+
+<FieldTable
+  rows={[
+    {
+      field: "Component Name",
+      type: "String",
+      required: "Yes",
+      purpose: "The name of the component as it appears in MDX usage."
+    },
+    {
+      field: "When to Use",
+      type: "Guideline",
+      required: "Yes",
+      purpose: "Clear guidance on when this component is appropriate for the content."
+    },
+    {
+      field: "When Not to Use",
+      type: "Guideline",
+      required: "Yes",
+      purpose: "Clear guidance on when this component should be avoided or replaced with alternatives."
+    }
+  ]}
+/>
+
+## DoDont
+
+Purpose: Contrast correct and incorrect approaches, best practices and anti-patterns.
+
+**Usage rules:**
+- Use when there's clear contrast to show
+- Don't use for simple lists of guidelines
+- Avoid when content doesn't benefit from the two-column format
+
+<DoDont
+  doTitle="Do"
+  dontTitle="Don't"
+  doItems={[
+    "Use components consistently across documentation",
+    "Reference this page when unsure about component usage",
+    "Keep component examples realistic and relevant"
+  ]}
+  dontItems={[
+    "Create new components without documenting them here",
+    "Use components in ways that break accessibility",
+    "Mix component styles or create custom variations"
+  ]}
+/>
+
+## Steps / Step
+
+Purpose: Display sequential processes, procedures, or workflows with clear order.
+
+**Usage rules:**
+- Use for processes with clear sequential order
+- Don't use for non-sequential lists or when order doesn't matter
+- Avoid for very short processes (2 steps or fewer)
+
+<Steps>
+  <Step title="Review the component reference">
+    Before using a component, check this page to understand its purpose, when to use it, and how it should look.
+  </Step>
+  <Step title="Choose the appropriate component">
+    Select the component that best matches your content needs. Consider accessibility and consistency when choosing.
+  </Step>
+  <Step title="Use the component correctly">
+    Follow the MDX usage examples and maintain consistency with existing documentation. Test that the component renders correctly.
+  </Step>
+</Steps>
+
+## Quote
+
+Purpose: Display attributed quotes, testimonials, or excerpts from other sources.
+
+**Usage rules:**
+- Use for actual quoted content with attribution
+- Don't use for regular blockquotes or non-quoted content
+- Avoid using Quote for emphasis—use Callouts instead
+
+<Quote author="Documentation Team" source="Style Guide">
+Good documentation components should be invisible—readers should focus on content, not formatting. Components exist to support clarity and consistency, not to draw attention to themselves.
+</Quote>
+
+## Divider
+
+Purpose: Separate major conceptual sections within a document.
+
+**Usage rules:**
+- Use between major conceptual sections
+- Don't use between every paragraph or section
+- Avoid for minor transitions—let headings and spacing handle most breaks
+
+This is content before a divider. Dividers should only appear between major conceptual sections, not between every paragraph or minor transition.
+
+<Divider />
+
+This is content after a divider. The divider provides visual separation between distinct topics or major sections of a document.
+
+## Kbd
+
+Purpose: Display keyboard shortcuts, key names, and physical input indicators.
+
+**Usage rules:**
+- Use for keyboard shortcuts and key names
+- Don't use for general code or technical terms
+- Avoid for non-keyboard input
+
+Press <Kbd>Esc</Kbd> to close dialogs. Use <Kbd>Cmd</Kbd> + <Kbd>K</Kbd> to open search. Common shortcuts include <Kbd>Tab</Kbd> for navigation and <Kbd>Enter</Kbd> to confirm actions.
+
+## Tag
+
+Purpose: Provide semantic categorization and conceptual grouping.
+
+**Usage rules:**
+- Use for semantic categorization and conceptual grouping
+- Don't use for free-form labels or status indicators
+- Avoid for information that belongs in main text
+
+<Tag>Risk</Tag> <Tag>Regulatory</Tag> <Tag>Payments</Tag>
+
+## Composition Guidelines
+
+- One callout max per section
+- Tables for reference data
+- Use Related links at bottom only
+- Avoid repeating purpose text
+
+## Related
+
+- [Design System Overview](/docs/introduction/design-system) - Design System overview
+- [Typography](/docs/introduction/typography) - Typographic primitives and rules
+- [Colors](/docs/introduction/colors) - Color primitives and semantic usage
